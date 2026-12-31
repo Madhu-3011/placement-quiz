@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Placement Survival: Round 1 🎭</title>
+  <!-- Open Graph tags for clean WhatsApp link previews -->
+  <meta property="og:title" content="Placement Survival: Round 1 🎭" />
+  <meta property="og:description" content="Are you placement ready or getting rejected in Round 1? Take the 10-question sprint and challenge your friends!" />
+  <meta property="og:type" content="website" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top left, #1e1b4b, #0f172a 55%, #020617);
+      min-height: 100vh;
+    }
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(139, 92, 246, 0.35); }
+      50% { box-shadow: 0 0 28px rgba(236, 72, 153, 0.55); }
+    }
+    .btn-glow {
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+    .code-snippet {
+      font-family: 'Courier New', Courier, monospace;
+    }
+  </style>
+</head>
+<body class="text-slate-100 flex flex-col items-center justify-between p-4 sm:p-6">
+
+  <!-- Main App Container -->
+  <main class="w-full max-w-md mx-auto my-auto flex flex-col gap-4">
+
+    <!-- Top Brand Header -->
+    <header class="text-center mb-1">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-semibold tracking-wide uppercase mb-2">
+        <span>🎭 Daily Class Sprint</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Live</span>
+      </div>
+      <h1 class="font-display text-2xl sm:text-3xl font-bold bg-gradient-to-r from-amber-300 via-pink-400 to-indigo-400 bg-clip-text text-transparent">
+        Placement Survival: Round 1
+      </h1>
+    </header>
+
+    <!-- Toast Notification (replaces alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-semibold text-sm shadow-xl transition-all duration-300 opacity-0 pointer-events-none translate-y-3">
+      Link copied! Paste it in your class group 🚀
+    </div>
+
+    <!-- SCREEN 1: LANDING SCREEN -->
+    <section id="screen-landing" class="glass-card rounded-3xl p-6 shadow-2xl animate-pop">
+      <!-- Dynamic Challenger Banner (shown only if ?challenger= & ?score= exist) -->
+      <div id="challenger-banner" class="hidden mb-5 p-4 rounded-2xl bg-gradient-to-r from-amber-500/20 to-pink-500/20 border border-amber-400/40 text-center">
+        <p class="text-sm sm:text-base font-semibold text-amber-200 leading-snug" id="challenger-text"></p>
+      </div>
+
+      <!-- Default Hook Banner -->
+      <div id="default-banner" class="mb-5 text-center">
+        <div class="text-5xl mb-3">🔥💀</div>
+        <h2 class="text-xl font-bold text-white leading-snug">
+          Are you placement ready or getting rejected in Round 1?
+        </h2>
+        <p class="text-sm text-slate-300 mt-2">
+          10 tricky questions. Take your time. Beat your friends and expose who gets the offer letter!
+        </p>
+      </div>
+
+      <!-- Quick Rules Pills -->
+      <div class="grid grid-cols-2 gap-2 mb-6 text-center">
+        <div class="bg-slate-900/60 rounded-2xl p-2.5 border border-slate-700/60">
+          <div class="text-lg">⚡</div>
+          <div class="text-[11px] font-semibold text-slate-300 mt-0.5">10 Questions</div>
+        </div>
+        <div class="bg-slate-900/60 rounded-2xl p-2.5 border border-slate-700/60">
+          <div class="text-lg">🏆</div>
+          <div class="text-[11px] font-semibold text-slate-300 mt-0.5">Viral Rank</div>
+        </div>
+      </div>
+
+      <!-- Name Input & Start Button (Clean Opening Page) -->
+      <div class="space-y-3">
+        <div>
+          <label for="player-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5 ml-1">
+            Enter your name
+          </label>
+          <input
+            type="text"
+            id="player-name"
+            maxlength="24"
+            placeholder="e.g., Iyyanarappan"
+            class="w-full px-4 py-3.5 rounded-2xl bg-slate-900/80 border border-slate-600/80 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent text-base transition"
+          />
+          <p id="name-error" class="hidden text-xs text-rose-400 mt-1.5 ml-1 font-medium">
+            Please enter your name to start the challenge!
+          </p>
+        </div>
+
+        <button
+          id="btn-start"
+          class="w-full py-4 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:from-indigo-400 hover:via-purple-400 hover:to-pink-400 text-white font-bold text-base shadow-lg transition transform active:scale-95 btn-glow cursor-pointer"
+        >
+          Start Challenge 🚀
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: QUIZ SCREEN -->
+    <section id="screen-quiz" class="hidden glass-card rounded-3xl p-6 shadow-2xl animate-pop">
+      <!-- Progress & Category Row -->
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <span id="q-counter" class="text-xs font-bold uppercase tracking-wider text-indigo-300 bg-indigo-500/20 px-3 py-1 rounded-full">
+          Q 1 / 10
+        </span>
+        <span id="q-category" class="text-xs font-semibold text-slate-300 truncate">
+          Riddle
+        </span>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-5">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 transition-all duration-300" style="width: 10%"></div>
+      </div>
+
+      <!-- Question Text -->
+      <h2 id="q-text" class="text-lg sm:text-xl font-bold text-white leading-snug mb-3"></h2>
+
+      <!-- Optional Code Block -->
+      <pre id="q-code" class="hidden code-snippet text-xs sm:text-sm bg-slate-950/90 border border-slate-700 text-emerald-300 p-3.5 rounded-2xl mb-4 overflow-x-auto"></pre>
+
+      <!-- Options Container -->
+      <div id="options-container" class="space-y-2.5 mb-3"></div>
+
+      <!-- Instant Answer & Explanation Box (shown right after selecting an option) -->
+      <div id="q-feedback" class="hidden mb-4 p-3.5 rounded-2xl border text-left text-xs sm:text-sm leading-relaxed animate-pop">
+        <div id="q-feedback-title" class="font-bold mb-1"></div>
+        <div id="q-feedback-explanation" class="text-slate-200"></div>
+      </div>
+
+      <!-- Optional Reason Input (never compulsory) -->
+      <div class="mb-4">
+        <label for="q-reason" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5 ml-1">
+          Reason (optional)
+        </label>
+        <input
+          type="text"
+          id="q-reason"
+          maxlength="200"
+          placeholder="Why did you pick this answer? (optional)"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/75 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-400 text-sm transition"
+        />
+      </div>
+
+      <!-- Next Button (appears after selecting an option; no answers revealed) -->
+      <button
+        id="btn-next"
+        class="hidden w-full py-3.5 rounded-2xl bg-white text-slate-950 font-bold text-base hover:bg-slate-200 transition active:scale-95 cursor-pointer"
+      >
+        Next Question →
+      </button>
+    </section>
+
+    <!-- SCREEN 3: COMPLETION SCREEN (NO ANSWERS OR REVIEWS SHOWN TO FRIENDS) -->
+    <section id="screen-result" class="hidden glass-card rounded-3xl p-6 shadow-2xl text-center animate-pop">
+      <div id="verdict-emoji" class="text-7xl sm:text-8xl mb-3 leading-none select-none">🎉</div>
+      <div id="verdict-badge" class="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wide mb-3 bg-emerald-400/20 text-emerald-300 border border-emerald-400/40">
+        Challenge Completed!
+      </div>
+
+      <h2 class="text-xl sm:text-2xl font-bold text-white mt-1" id="result-player-label">
+        Thanks for playing!
+      </h2>
+      <p class="text-sm text-slate-300 mt-2 mb-5">
+        Your responses have been recorded privately for the placement coordinator. Now dare your friends to try!
+      </p>
+
+      <!-- WhatsApp Message Preview -->
+      <div class="text-left mt-2 mb-4">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 ml-1">
+          📲 WhatsApp Challenge Preview
+        </p>
+        <div class="bg-[#0b141a] border border-emerald-500/30 rounded-2xl p-3.5 text-xs sm:text-sm text-slate-100 whitespace-pre-line leading-relaxed shadow-inner" id="wa-preview"></div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="space-y-2.5">
+        <a
+          id="btn-wa-share"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-slate-950 font-extrabold text-base shadow-lg transition transform active:scale-95"
+        >
+          <span>Share Challenge on WhatsApp</span>
+          <span>💬</span>
+        </a>
+
+        <button
+          id="btn-copy-message"
+          class="w-full py-3 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 font-semibold text-sm transition active:scale-95 cursor-pointer"
+        >
+          Copy WhatsApp Message 📋
+        </button>
+
+        <button
+          id="btn-play-again"
+          class="w-full py-2.5 rounded-xl text-slate-300 hover:text-white text-sm font-medium transition cursor-pointer"
+        >
+          ↻ Play Again
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: PRIVATE ADMIN PANEL (PIN PROTECTED) -->
+    <section id="screen-admin" class="hidden glass-card rounded-3xl p-6 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="font-display text-lg font-bold text-white">🔐 Coordinator Panel</h2>
+          <p class="text-[11px] text-slate-400">Private results saved on this device</p>
+        </div>
+        <button id="btn-admin-close" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-600 cursor-pointer">
+          Close
+        </button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="admin-pin-gate" class="space-y-3 py-2">
+        <label for="admin-pin-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+          Enter Coordinator PIN
+        </label>
+        <input
+          type="password"
+          id="admin-pin-input"
+          placeholder="••••"
+          class="w-full px-4 py-3 rounded-2xl bg-slate-900/80 border border-slate-600 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-400 text-center tracking-widest text-lg"
+        />
+        <p id="admin-pin-error" class="hidden text-xs text-rose-400 font-medium text-center">
+          Incorrect PIN. Try again.
+        </p>
+        <button id="btn-admin-unlock" class="w-full py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-sm cursor-pointer transition">
+          Unlock Submissions
+        </button>
+      </div>
+
+      <!-- Submissions List (Visible only after PIN unlock) -->
+      <div id="admin-content" class="hidden">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span id="admin-total-count" class="text-xs font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 rounded-full">
+              0 submissions
+            </span>
+            <span id="admin-sync-badge" class="text-[10px] font-semibold text-indigo-300 bg-indigo-500/15 border border-indigo-500/30 px-2 py-0.5 rounded-full">
+              Local
+            </span>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="btn-admin-refresh" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-semibold text-emerald-300 cursor-pointer" title="Refresh Submissions">
+              ↻
+            </button>
+            <button id="btn-admin-export" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-semibold text-indigo-300 cursor-pointer">
+              Copy All
+            </button>
+            <button id="btn-admin-clear" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-[11px] font-semibold text-rose-300 cursor-pointer">
+              Clear All
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-submissions-list" class="space-y-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Clean Footer with discreet coordinator lock icon -->
+  <footer class="w-full max-w-md mx-auto text-center text-[11px] text-slate-500 mt-6 pb-2 flex items-center justify-center gap-2">
+    <span>Built for campus placement prep • Dare your classmates 🎭</span>
+    <button id="btn-open-admin" title="Coordinator Access" aria-label="Coordinator Access" class="opacity-40 hover:opacity-100 transition cursor-pointer text-xs">
+      🔒
+    </button>
+  </footer>
+
+  <!-- Cloud Sync Module (Firebase Firestore with graceful localStorage fallback) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== "undefined" ? __app_id : "placement-survival-round-1";
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let cloudReady = false;
+
+    async function initCloud() {
+      try {
+        if (typeof __firebase_config === "undefined" || !__firebase_config) return;
+        const firebaseConfig = typeof __firebase_config === "string"
+          ? JSON.parse(__firebase_config)
+          : __firebase_config;
+
+        if (!firebaseConfig || !firebaseConfig.projectId) return;
+
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        cloudReady = !!currentUser;
+        window.dispatchEvent(new CustomEvent("cloud-status-changed", { detail: { cloudReady } }));
+      } catch (e) {
+        cloudReady = false;
+      }
+    }
+
+    window.CloudStore = {
+      isReady: () => cloudReady,
+      async save(entry) {
+        if (!cloudReady || !db || !currentUser) return false;
+        try {
+          const colRef = collection(db, "artifacts", appId, "public", "data", "submissions");
+          await addDoc(colRef, {
+            ...entry,
+            createdAt: Date.now()
+          });
+          return true;
+        } catch (e) {
+          return false;
+        }
+      },
+      async loadAll() {
+        if (!cloudReady || !db || !currentUser) return null;
+        try {
+          const colRef = collection(db, "artifacts", appId, "public", "data", "submissions");
+          const snapshot = await getDocs(colRef);
+          const list = [];
+          snapshot.forEach((docSnap) => {
+            list.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          return list;
+        } catch (e) {
+          return null;
+        }
+      },
+      async clearAll() {
+        if (!cloudReady || !db || !currentUser) return false;
+        try {
+          const colRef = collection(db, "artifacts", appId, "public", "data", "submissions");
+          const snapshot = await getDocs(colRef);
+          const deletes = [];
+          snapshot.forEach((docSnap) => {
+            deletes.push(deleteDoc(doc(db, "artifacts", appId, "public", "data", "submissions", docSnap.id)));
+          });
+          await Promise.all(deletes);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+    };
+
+    initCloud();
+
+    // Coordinator Admin Config (change PIN here anytime)
+    const ADMIN_PIN = "1234";
+    const STORAGE_KEY = "placement_survival_round_1_submissions";
+
+    // Exact 10 Questions (with clear explanations)
+    const QUESTIONS = [
+      {
+        category: "🕯️ Riddle",
+        text: "You enter a dark room with a candle, an oil lamp and a gas stove. You have one matchstick. What do you light first?",
+        code: null,
+        options: ["Candle", "Oil lamp", "Gas stove", "The matchstick"],
+        correctIndex: 3,
+        explanation: "You can't light the candle, oil lamp, or gas stove until you first light the matchstick itself."
+      },
+      {
+        category: "💡 Logic Puzzle",
+        text: "You have 3 switches outside a closed room. Only one controls a bulb inside. You can enter the room only once. How do you identify the correct switch?",
+        code: null,
+        options: [
+          "Turn all switches ON",
+          "Use the bulb's heat and light",
+          "Guess randomly",
+          "Turn all switches OFF"
+        ],
+        correctIndex: 1,
+        explanation: "Turn switch 1 ON for a few minutes, then turn it OFF and turn switch 2 ON. Enter the room: if the bulb is ON → switch 2; if OFF but warm → switch 1; if OFF and cold → switch 3."
+      },
+      {
+        category: "🏃 Trap Question",
+        text: "You are in a race. You overtake the person in second place. What is your position now?",
+        code: null,
+        options: ["First", "Second", "Third", "Last"],
+        correctIndex: 1,
+        explanation: "When you overtake the person in 2nd place, you take their spot—so you are now in 2nd place (the person in 1st is still ahead of you)."
+      },
+      {
+        category: "🔢 Number Series",
+        text: "Find the next number: 2, 6, 12, 20, 30, ?",
+        code: null,
+        options: ["36", "40", "42", "44"],
+        correctIndex: 2,
+        explanation: "The differences increase by +2 each step: +4, +6, +8, +10, so next is +12 → 30 + 12 = 42. (Or n×(n+1): 6×7 = 42.)"
+      },
+      {
+        category: "⚡ Core Electronics",
+        text: "What is the SI unit of capacitance?",
+        code: null,
+        options: ["Henry", "Farad", "Ohm", "Tesla"],
+        correctIndex: 1,
+        explanation: "Capacitance is measured in Farads (F), named after Michael Faraday. Henry = inductance, Ohm = resistance, Tesla = magnetic flux density."
+      },
+      {
+        category: "⚡ Core Electronics",
+        text: "Which component is used to store electrical energy in an electric field?",
+        code: null,
+        options: ["Resistor", "Inductor", "Capacitor", "Diode"],
+        correctIndex: 2,
+        explanation: "A capacitor stores energy in an electric field between two plates. (An inductor stores energy in a magnetic field.)"
+      },
+      {
+        category: "🔌 Digital Logic",
+        text: "What is the output of an AND gate when both inputs are 1?",
+        code: null,
+        options: ["0", "1", "Undefined", "High impedance"],
+        correctIndex: 1,
+        explanation: "An AND gate outputs 1 only when ALL of its inputs are 1 (1 AND 1 = 1)."
+      },
+      {
+        category: "📡 Protocols",
+        text: "Which communication protocol uses only two signal lines, SDA and SCL?",
+        code: null,
+        options: ["UART", "SPI", "I2C", "CAN"],
+        correctIndex: 2,
+        explanation: "I2C (Inter-Integrated Circuit) uses just two wires: SDA (Serial Data) and SCL (Serial Clock)."
+      },
+      {
+        category: "⚡ Power Electronics",
+        text: "Which device converts AC into DC?",
+        code: null,
+        options: ["Inverter", "Rectifier", "Oscillator", "Amplifier"],
+        correctIndex: 1,
+        explanation: "A rectifier uses diodes to convert Alternating Current (AC) into Direct Current (DC). An inverter does the opposite (DC → AC)."
+      },
+      {
+        category: "🧠 Aptitude Trap",
+        text: "A bat and a ball cost ₹110 in total. The bat costs ₹100 more than the ball. How much does the bat cost?",
+        code: null,
+        options: ["₹100", "₹105", "₹110", "₹95"],
+        correctIndex: 1,
+        explanation: "Let ball = x, then bat = x + 100. So x + (x + 100) = 110 → 2x = 10 → x = ₹5 (ball). Therefore, bat = 5 + 100 = ₹105."
+      }
+    ];
+
+    // App State
+    let currentIndex = 0;
+    let score = 0;
+    let playerName = "";
+    let selectedOptionIndex = null;
+    let challengerName = null;
+    let challengerScore = null;
+    let challengeId = null;
+    let userResponses = [];
+
+    // DOM Elements
+    const screenLanding = document.getElementById("screen-landing");
+    const screenQuiz = document.getElementById("screen-quiz");
+    const screenResult = document.getElementById("screen-result");
+    const screenAdmin = document.getElementById("screen-admin");
+
+    const challengerBanner = document.getElementById("challenger-banner");
+    const challengerText = document.getElementById("challenger-text");
+    const defaultBanner = document.getElementById("default-banner");
+    const playerNameInput = document.getElementById("player-name");
+    const nameError = document.getElementById("name-error");
+    const btnStart = document.getElementById("btn-start");
+
+    const qCounter = document.getElementById("q-counter");
+    const qCategory = document.getElementById("q-category");
+    const progressBar = document.getElementById("progress-bar");
+    const qText = document.getElementById("q-text");
+    const qCode = document.getElementById("q-code");
+    const optionsContainer = document.getElementById("options-container");
+    const qFeedback = document.getElementById("q-feedback");
+    const qFeedbackTitle = document.getElementById("q-feedback-title");
+    const qFeedbackExplanation = document.getElementById("q-feedback-explanation");
+    const reasonInput = document.getElementById("q-reason");
+    const btnNext = document.getElementById("btn-next");
+
+    const verdictEmoji = document.getElementById("verdict-emoji");
+    const verdictBadge = document.getElementById("verdict-badge");
+    const resultPlayerLabel = document.getElementById("result-player-label");
+    const waPreview = document.getElementById("wa-preview");
+    const btnWaShare = document.getElementById("btn-wa-share");
+    const btnCopyMessage = document.getElementById("btn-copy-message");
+    const btnPlayAgain = document.getElementById("btn-play-again");
+    const toast = document.getElementById("toast");
+
+    // Admin DOM Elements
+    const btnOpenAdmin = document.getElementById("btn-open-admin");
+    const btnAdminClose = document.getElementById("btn-admin-close");
+    const adminPinGate = document.getElementById("admin-pin-gate");
+    const adminPinInput = document.getElementById("admin-pin-input");
+    const adminPinError = document.getElementById("admin-pin-error");
+    const btnAdminUnlock = document.getElementById("btn-admin-unlock");
+    const adminContent = document.getElementById("admin-content");
+    const adminTotalCount = document.getElementById("admin-total-count");
+    const adminSyncBadge = document.getElementById("admin-sync-badge");
+    const adminSubmissionsList = document.getElementById("admin-submissions-list");
+    const btnAdminRefresh = document.getElementById("btn-admin-refresh");
+    const btnAdminExport = document.getElementById("btn-admin-export");
+    const btnAdminClear = document.getElementById("btn-admin-clear");
+
+    // Inline SVG Mark-Based Badge Cards + Big Fun Emojis (Admin Panel)
+    function getScoreBadgeSvg(scoreVal) {
+      if (scoreVal >= 8) {
+        return {
+          emoji: "🔥🏆",
+          label: "Placement Ready!",
+          classes: "bg-emerald-500/15 border-emerald-400/40 text-emerald-300",
+          svg: `<svg class="w-10 h-10 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="21" fill="rgba(16,185,129,0.2)" stroke="#34d399" stroke-width="2.5"/>
+            <path d="M16 14h16v6c0 5-3.5 9-8 9s-8-4-8-9v-6z" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
+            <path d="M24 29v5m-5 0h10" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M12 16h4v4c-2.5 0-4-1.8-4-4zm24 0h-4v4c2.5 0 4-1.8 4-4z" fill="#fbbf24"/>
+          </svg>`
+        };
+      }
+      if (scoreVal >= 4) {
+        return {
+          emoji: "😎",
+          label: "Solid Attempt",
+          classes: "bg-amber-500/15 border-amber-400/40 text-amber-300",
+          svg: `<svg class="w-10 h-10 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="21" fill="rgba(245,158,11,0.2)" stroke="#fbbf24" stroke-width="2.5"/>
+            <path d="M24 12l3.4 6.9 7.6 1.1-5.5 5.3 1.3 7.6L24 29.3l-6.8 3.6 1.3-7.6-5.5-5.3 7.6-1.1L24 12z" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>`
+        };
+      }
+      return {
+        emoji: "😢",
+        label: "Needs Prep",
+        classes: "bg-rose-500/15 border-rose-400/40 text-rose-300",
+        svg: `<svg class="w-10 h-10 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="21" fill="rgba(244,63,94,0.2)" stroke="#fb7185" stroke-width="2.5"/>
+          <path d="M16 17h16v15H16z" rx="2" fill="#fda4af" opacity="0.25" stroke="#fb7185" stroke-width="2"/>
+          <path d="M20 22h8m-8 5h5" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="32" cy="16" r="4" fill="#fb7185"/>
+        </svg>`
+      };
+    }
+
+    // LocalStorage Helpers
+    function getSubmissions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function saveSubmission(entry) {
+      // Save locally first for instant reliability
+      try {
+        const all = getSubmissions();
+        all.unshift(entry);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+      // Also push to cloud if available
+      if (window.CloudStore && window.CloudStore.isReady()) {
+        await window.CloudStore.save(entry);
+      }
+    }
+
+    async function fetchAllSubmissions() {
+      if (window.CloudStore && window.CloudStore.isReady()) {
+        const cloudList = await window.CloudStore.loadAll();
+        if (Array.isArray(cloudList)) {
+          return { list: cloudList, source: "Cloud" };
+        }
+      }
+      return { list: getSubmissions(), source: "Local" };
+    }
+
+    // Decode compact ?id= token (base64url JSON: {n, s}) with fallback to ?challenger=&score=
+    function decodeChallengeId(idParam) {
+      if (!idParam) return null;
+      try {
+        const normalized = idParam.replace(/-/g, "+").replace(/_/g, "/");
+        const padded = normalized + "=".repeat((4 - (normalized.length % 4)) % 4);
+        const jsonStr = decodeURIComponent(escape(atob(padded)));
+        const parsed = JSON.parse(jsonStr);
+        if (parsed && typeof parsed.n === "string" && typeof parsed.s === "number") {
+          return {
+            name: parsed.n.trim().slice(0, 24),
+            score: Math.max(0, Math.min(QUESTIONS.length, Math.floor(parsed.s)))
+          };
+        }
+      } catch (e) {
+        return null;
+      }
+      return null;
+    }
+
+    function encodeChallengeId(name, scoreVal) {
+      try {
+        const payload = JSON.stringify({ n: name.slice(0, 24), s: scoreVal });
+        const b64 = btoa(unescape(encodeURIComponent(payload)));
+        return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      } catch (e) {
+        return "";
+      }
+    }
+
+    // 1. Check URL Query Parameters on Load (?admin=true, ?id=..., ?challenger=&score=)
+    function initFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+
+      if (params.get("admin") === "true") {
+        openAdminPanel();
+        return;
+      }
+
+      const idParam = params.get("id");
+      const decoded = decodeChallengeId(idParam);
+
+      if (decoded) {
+        challengeId = idParam;
+        challengerName = decoded.name;
+        challengerScore = decoded.score;
+      } else {
+        const nameParam = params.get("challenger");
+        const scoreParam = params.get("score");
+        if (nameParam && scoreParam !== null && scoreParam !== "") {
+          const parsedScore = parseInt(scoreParam, 10);
+          if (!isNaN(parsedScore) && parsedScore >= 0 && parsedScore <= QUESTIONS.length) {
+            challengerName = nameParam.trim().slice(0, 24);
+            challengerScore = parsedScore;
+          }
+        }
+      }
+
+      if (challengerName !== null && challengerScore !== null) {
+        challengerText.innerHTML = `🔥 <span class="text-white font-bold">${escapeHtml(challengerName)}</span> just completed Round 1!<br/><span class="text-pink-200 font-medium text-xs sm:text-sm">Can you survive all ${QUESTIONS.length} questions?</span>`;
+        challengerBanner.classList.remove("hidden");
+        defaultBanner.classList.add("hidden");
+      }
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = String(str);
+      return div.innerHTML;
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-3", "pointer-events-none");
+      toast.classList.add("opacity-100", "translate-y-0");
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-3", "pointer-events-none");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    // 2. Start Quiz Handler
+    function startQuiz() {
+      const enteredName = playerNameInput.value.trim();
+      if (!enteredName) {
+        nameError.classList.remove("hidden");
+        playerNameInput.focus();
+        return;
+      }
+      nameError.classList.add("hidden");
+      playerName = enteredName;
+      currentIndex = 0;
+      score = 0;
+      userResponses = [];
+
+      screenLanding.classList.add("hidden");
+      screenResult.classList.add("hidden");
+      screenAdmin.classList.add("hidden");
+      screenQuiz.classList.remove("hidden");
+
+      renderQuestion();
+    }
+
+    // 3. Render Current Question
+    function renderQuestion() {
+      selectedOptionIndex = null;
+
+      const q = QUESTIONS[currentIndex];
+      qCounter.textContent = `Q ${currentIndex + 1} / ${QUESTIONS.length}`;
+      qCategory.textContent = q.category;
+      progressBar.style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+      qText.textContent = q.text;
+
+      if (q.code) {
+        qCode.textContent = q.code;
+        qCode.classList.remove("hidden");
+      } else {
+        qCode.classList.add("hidden");
+      }
+
+      reasonInput.value = "";
+      qFeedback.classList.add("hidden");
+      btnNext.classList.add("hidden");
+
+      optionsContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "w-full text-left px-4 py-3.5 rounded-2xl bg-slate-900/75 hover:bg-slate-800 border border-slate-700 text-slate-100 font-medium text-sm sm:text-base transition transform active:scale-[0.98] flex items-center gap-3 cursor-pointer";
+        btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-slate-800 border border-slate-600 text-indigo-300 font-bold text-xs flex items-center justify-center shrink-0">${letters[idx] || idx + 1}</span><span>${escapeHtml(optText)}</span>`;
+        btn.addEventListener("click", () => handleSelectOption(idx));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    // 4. Handle Option Selection (reveal correct/wrong + explanation immediately, lock choices)
+    function handleSelectOption(idx) {
+      if (selectedOptionIndex !== null) return; // Lock once answered
+      selectedOptionIndex = idx;
+
+      const q = QUESTIONS[currentIndex];
+      const isCorrect = idx === q.correctIndex;
+      const buttons = optionsContainer.querySelectorAll("button");
+
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        btn.classList.remove("hover:bg-slate-800", "active:scale-[0.98]", "cursor-pointer");
+        btn.classList.add("cursor-default");
+
+        if (i === q.correctIndex) {
+          // Always highlight the correct answer in green
+          btn.className = "w-full text-left px-4 py-3.5 rounded-2xl bg-emerald-500/25 border border-emerald-400 text-emerald-100 font-semibold text-sm sm:text-base transition flex items-center gap-3 cursor-default";
+        } else if (i === idx && !isCorrect) {
+          // Highlight the wrong picked option in red
+          btn.className = "w-full text-left px-4 py-3.5 rounded-2xl bg-rose-500/25 border border-rose-400 text-rose-100 font-semibold text-sm sm:text-base transition flex items-center gap-3 cursor-default";
+        } else {
+          btn.className = "w-full text-left px-4 py-3.5 rounded-2xl bg-slate-900/40 border border-slate-800 text-slate-500 font-medium text-sm sm:text-base transition flex items-center gap-3 cursor-default";
+        }
+      });
+
+      // Show instant feedback & "how the answer comes"
+      qFeedback.classList.remove("hidden", "bg-emerald-500/15", "border-emerald-400/40", "bg-rose-500/15", "border-rose-400/40");
+      if (isCorrect) {
+        qFeedback.classList.add("bg-emerald-500/15", "border-emerald-400/40");
+        qFeedbackTitle.className = "font-bold mb-1 text-emerald-300";
+        qFeedbackTitle.textContent = "✅🎉 Correct!";
+      } else {
+        qFeedback.classList.add("bg-rose-500/15", "border-rose-400/40");
+        qFeedbackTitle.className = "font-bold mb-1 text-rose-300";
+        qFeedbackTitle.textContent = `❌😅 Wrong! Correct answer: ${q.options[q.correctIndex]}`;
+      }
+      qFeedbackExplanation.innerHTML = `<span class="font-semibold text-white">How:</span> ${escapeHtml(q.explanation)}`;
+
+      btnNext.textContent = currentIndex === QUESTIONS.length - 1 ? "Finish Challenge →" : "Next Question →";
+      btnNext.classList.remove("hidden");
+    }
+
+    // 5. Commit current question's choice & optional reason, advance or finish
+    function handleNext() {
+      if (selectedOptionIndex === null) return;
+
+      const q = QUESTIONS[currentIndex];
+      const isCorrect = selectedOptionIndex === q.correctIndex;
+      if (isCorrect) score++;
+
+      userResponses.push({
+        qNum: currentIndex + 1,
+        question: q.text,
+        selected: q.options[selectedOptionIndex],
+        correct: q.options[q.correctIndex],
+        isCorrect,
+        reason: reasonInput.value.trim()
+      });
+
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        finishChallenge();
+      }
+    }
+    // 6. Save privately (Cloud + localStorage fallback) & show fun emoji reaction ONLY (no answers/scores revealed)
+    function finishChallenge() {
+      saveSubmission({
+        name: playerName,
+        score,
+        total: QUESTIONS.length,
+        timestamp: new Date().toLocaleString(),
+        responses: userResponses
+      });
+
+      const badge = getScoreBadgeSvg(score);
+      verdictEmoji.textContent = badge.emoji;
+      verdictBadge.textContent = `${badge.emoji} Challenge Completed! • ${badge.label}`;
+      resultPlayerLabel.textContent = `Thanks for playing, ${playerName}!`;
+
+      screenQuiz.classList.add("hidden");
+      screenResult.classList.remove("hidden");
+
+      // Clean WhatsApp message without any reference link
+      const waMessage = `🎭 *Placement Survival: Round 1*\n\n*${playerName}* just finished today's 10-question challenge! ${badge.emoji}\n\nWill you survive Round 1 or get _rejected_? Let's see!`;
+
+      waPreview.textContent = waMessage;
+      btnWaShare.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(waMessage)}`;
+      btnWaShare.dataset.waMessage = waMessage;
+      btnCopyMessage.dataset.waMessage = waMessage;
+    }
+
+    // 7. Admin Panel Logic
+    function openAdminPanel() {
+      screenLanding.classList.add("hidden");
+      screenQuiz.classList.add("hidden");
+      screenResult.classList.add("hidden");
+      screenAdmin.classList.remove("hidden");
+      adminPinInput.value = "";
+      adminPinError.classList.add("hidden");
+      adminPinGate.classList.remove("hidden");
+      adminContent.classList.add("hidden");
+      adminPinInput.focus();
+    }
+
+    function unlockAdminPanel() {
+      if (adminPinInput.value.trim() !== ADMIN_PIN) {
+        adminPinError.classList.remove("hidden");
+        return;
+      }
+      adminPinError.classList.add("hidden");
+      adminPinGate.classList.add("hidden");
+      adminContent.classList.remove("hidden");
+      renderAdminSubmissions();
+    }
+
+    async function renderAdminSubmissions() {
+      adminSubmissionsList.innerHTML = `<div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-700 text-center text-xs text-slate-400">Loading submissions...</div>`;
+      const { list: all, source } = await fetchAllSubmissions();
+
+      adminTotalCount.textContent = `${all.length} submission${all.length === 1 ? "" : "s"}`;
+      adminSyncBadge.textContent = source === "Cloud" ? "Cloud Synced" : "Local";
+      adminSubmissionsList.innerHTML = "";
+
+      if (all.length === 0) {
+        adminSubmissionsList.innerHTML = `<div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-700 text-center text-xs text-slate-400">No submissions yet. Share the link and check back after friends play!</div>`;
+        return;
+      }
+
+      all.forEach((sub) => {
+        const badge = getScoreBadgeSvg(sub.score);
+        const card = document.createElement("div");
+        card.className = "p-3.5 rounded-2xl bg-slate-900/80 border border-slate-700 text-left space-y-2.5";
+
+        const detailsHtml = (sub.responses || []).map((r) => {
+          const icon = r.isCorrect ? "✅" : "❌";
+          const reasonBlock = r.reason
+            ? `<div class="text-indigo-200 mt-0.5 pl-4">Reason: ${escapeHtml(r.reason)}</div>`
+            : "";
+          return `<div class="text-[11px] border-t border-slate-800 pt-1.5">
+            <div class="text-slate-200">${icon} <strong>Q${r.qNum}:</strong> ${escapeHtml(r.selected)}${!r.isCorrect ? ` <span class="text-emerald-300">(Ans: ${escapeHtml(r.correct)})</span>` : ""}</div>
+            ${reasonBlock}
+          </div>`;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="flex items-center gap-3 p-2.5 rounded-xl border ${badge.classes}">
+            ${badge.svg}
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-white text-sm truncate">${escapeHtml(sub.name)}</div>
+              <div class="text-[11px] font-bold uppercase tracking-wide">${badge.emoji} ${badge.label}</div>
+              <div class="text-[10px] text-slate-400">${escapeHtml(sub.timestamp || "")}</div>
+            </div>
+            <div class="text-xs font-extrabold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 rounded-full shrink-0">
+              ${sub.score}/${sub.total}
+            </div>
+          </div>
+          <div class="space-y-1">${detailsHtml}</div>
+        `;
+        adminSubmissionsList.appendChild(card);
+      });
+    }
+
+    // Event Listeners
+    btnStart.addEventListener("click", startQuiz);
+    playerNameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") startQuiz();
+    });
+
+    btnNext.addEventListener("click", handleNext);
+
+    btnWaShare.addEventListener("click", (e) => {
+      const msg = btnWaShare.dataset.waMessage || "";
+      if (!msg) return;
+      const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+      const opened = window.open(url, "_blank", "noopener,noreferrer");
+      if (!opened) {
+        // Fallback if popup/preview blocks WhatsApp redirect
+        e.preventDefault();
+        const tempInput = document.createElement("textarea");
+        tempInput.value = msg;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand("copy");
+          showToast("Preview blocked WhatsApp — message copied! Paste in WhatsApp 📋");
+        } catch (err) {
+          showToast("Tap 'Copy WhatsApp Message' below to paste it.");
+        }
+        document.body.removeChild(tempInput);
+      } else {
+        e.preventDefault();
+      }
+    });
+
+    btnCopyMessage.addEventListener("click", () => {
+      const msg = btnCopyMessage.dataset.waMessage || waPreview.textContent || "";
+      const tempInput = document.createElement("textarea");
+      tempInput.value = msg;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast("WhatsApp message copied! Paste it in your class group 📋");
+      } catch (err) {
+        showToast("Could not copy automatically. Long-press the preview box!");
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    btnPlayAgain.addEventListener("click", () => {
+      screenResult.classList.add("hidden");
+      screenLanding.classList.remove("hidden");
+      playerNameInput.value = playerName;
+    });
+
+    // Admin Listeners
+    btnOpenAdmin.addEventListener("click", openAdminPanel);
+    btnAdminClose.addEventListener("click", () => {
+      screenAdmin.classList.add("hidden");
+      screenLanding.classList.remove("hidden");
+    });
+    btnAdminUnlock.addEventListener("click", unlockAdminPanel);
+    adminPinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlockAdminPanel();
+    });
+
+    btnAdminRefresh.addEventListener("click", () => {
+      renderAdminSubmissions();
+      showToast("Refreshed submissions ↻");
+    });
+
+    btnAdminExport.addEventListener("click", async () => {
+      const { list: all } = await fetchAllSubmissions();
+      const text = all.map(s => {
+        const lines = (s.responses || []).map(r => `  Q${r.qNum}: ${r.selected} (${r.isCorrect ? "OK" : "X"})${r.reason ? " | Reason: " + r.reason : ""}`).join("\n");
+        return `${s.name} — ${s.score}/${s.total} (${s.timestamp})\n${lines}`;
+      }).join("\n\n");
+      const temp = document.createElement("textarea");
+      temp.value = text || "No submissions yet.";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        showToast("All submissions copied! 📋");
+      } catch (e) {
+        showToast("Could not copy.");
+      }
+      document.body.removeChild(temp);
+    });
+
+    btnAdminClear.addEventListener("click", async () => {
+      localStorage.removeItem(STORAGE_KEY);
+      if (window.CloudStore && window.CloudStore.isReady()) {
+        await window.CloudStore.clearAll();
+      }
+      renderAdminSubmissions();
+      showToast("All submissions cleared.");
+    });
+
+    window.addEventListener("cloud-status-changed", () => {
+      if (!adminContent.classList.contains("hidden")) {
+        renderAdminSubmissions();
+      }
+    });
+
+    // Initialize on Load
+    initFromUrl();
+  </script>
+</body>
+</html>
